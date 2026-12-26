@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COST2000</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+</head>
+<body>
+
+<div id="court" aria-hidden="true"></div>
+
+<div class="app">
+<header class="bar"><div>
+  <a class="brand" href="#accueil"><img src="logo.png" alt="Logo du Club Oranais Sportif Tennis"><span>COST<b>2000</b></span></a>
+  <nav class="tnav" aria-label="Navigation principale">
+    <a href="#accueil" data-nav="accueil">Accueil</a>
+    <a href="#joueurs" data-nav="joueurs">Joueurs</a>
+    <a href="#inscription" data-nav="inscription">Inscription</a>
+    <a href="#admin" data-nav="admin">Administration</a>
+  </nav>
+</div></header>
+
+<main style="flex:1">
+<!-- PAGE 1 -->
+<section id="v-accueil">
+  <div class="hero"><div class="panel">
+    <img class="logo" src="logo.png" alt="Club Oranais Sportif Tennis 2000">
+    <h1>COST<b>2000</b></h1>
+    <h2 class="motto">Donne tout, <b>point après point.</b></h2>
+    <p class="motto2">Chaque match te rend plus fort.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#inscription">Inscrire un enfant</a>
+      <a class="btn ghost" href="#joueurs">Voir les classements</a>
+    </div>
+  </div></div>
+
+  <div class="wrap home-cats">
+    <div class="panel">
+      <div class="sec-head">
+        <div>
+          <h2 style="font-size:36px">Catégories</h2>
+          <p class="sub">Cliquez sur un carré pour voir les photos, vidéos et accéder au classement.</p>
+        </div>
+      </div>
+      <div class="cat-grid" id="homeCatGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="v-joueurs" hidden>
+<div class="wrap">
+  <div class="panel">
+    <h2 style="font-size:40px">Joueurs</h2>
+    <p class="sub">Choisissez une catégorie pour voir le classement.</p>
+    <div class="chips" id="catChips"></div>
+    <div id="playersOut"></div>
+  </div>
+</div>
+</section>
+
+<!-- PAGE INSCRIPTION -->
+<section id="v-inscription" hidden>
+<div class="wrap">
+  <div class="panel">
+    <h2 style="font-size:40px">Inscription d'un enfant</h2>
+    <p class="sub">Remplissez ce formulaire pour pré-inscrire votre enfant au club COST2000.</p>
+    <form id="inscForm" class="mt" novalidate>
+      <div class="grid2">
+        <label for="inNom">Nom<input id="inNom" required autocomplete="family-name"></label>
+        <label for="inPrenom">Prénom<input id="inPrenom" required autocomplete="given-name"></label>
+      </div>
+      <div class="grid2">
+        <label for="inAge">Âge<input id="inAge" type="number" min="4" max="25" required></label>
+        <label for="inCat">Catégorie<select id="inCat"></select></label>
+      </div>
+      <div class="grid2">
+        <label for="inPhone">Téléphone du parent<input id="inPhone" type="tel" required placeholder="05 / 06 / 07 ..."></label>
+        <label for="inParent">Nom du parent (optionnel)<input id="inParent" autocomplete="name"></label>
+      </div>
+      <label for="inNote" class="mt">Remarque / niveau (optionnel)<input id="inNote" placeholder="Ex. débutant, déjà licencié..."></label>
+      <div class="err" id="inscErr" role="alert"></div>
+      <button class="btn" type="submit" style="margin-top:8px">Envoyer l'inscription</button>
+    </form>
+  </div>
+</div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="v-admin" hidden>
+<div class="wrap" id="adminOut"></div>
+</section>
+</main>
+<footer>© 2026 COST2000 · Club de tennis</footer>
+</div>
+
+<!-- Fenêtre graphique -->
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="box2" id="mBody"></div></div>
+
+<!-- Fenêtre médias par catégorie -->
+<div id="mediaModal" role="dialog" aria-modal="true" aria-labelledby="mmTitle"><div class="box2" id="mmBody"></div></div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
